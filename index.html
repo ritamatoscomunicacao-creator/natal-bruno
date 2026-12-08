@@ -33,7 +33,7 @@
   @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
   main{position:relative;z-index:1;width:100%;max-width:640px;display:flex;flex-direction:column;gap:24px}
-  .star{width:30px;height:30px;margin:4px auto 0;display:block}
+  .logo{width:min(190px,52vw);height:auto;margin:6px auto 4px;display:block}
 
   .pick-title{font:600 clamp(26px,7vw,34px)/1.2 var(--font);text-align:center;margin:4px 0 22px}
   .langs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -71,7 +71,7 @@
 <div class="snow" aria-hidden="true"></div>
 
 <main>
-  <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25236a" d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z"/></svg>
+  <img class="logo" src="/logo-bruno.png" alt="Bruno Gonçalves" width="320" height="161">
 
   <section id="pick">
     <h1 class="pick-title">Choose your language</h1>
