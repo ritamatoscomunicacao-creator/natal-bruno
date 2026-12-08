@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Season’s Greetings · Bruno Gonçalves</title>
+<meta name="description" content="Mensagem de Natal de Bruno Gonçalves, Eurodeputado, nas 24 línguas oficiais da União Europeia.">
+<meta property="og:title" content="Season’s Greetings · Bruno Gonçalves">
+<meta property="og:description" content="Uma mensagem de Natal em 24 línguas da União Europeia.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#cde3f7; --ink:#25236a; --muted:#4f5a92; --line:rgba(37,35,106,.18); --card:rgba(255,255,255,.55);
+    --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  html,body{min-height:100%}
+  body{
+    background:radial-gradient(110% 70% at 50% 0%, #e4f0fb 0%, var(--bg) 60%) fixed;
+    color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; align-items:center;
+    padding:max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate3d(var(--drift),105vh,0)}}
+  @media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+  main{position:relative;z-index:1;width:100%;max-width:640px;display:flex;flex-direction:column;gap:24px}
+  .star{width:30px;height:30px;margin:4px auto 0;display:block}
+
+  .pick-title{font:600 clamp(26px,7vw,34px)/1.2 var(--font);text-align:center;margin:4px 0 22px}
+  .langs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (min-width:560px){.langs{grid-template-columns:repeat(3,1fr)}}
+  .langs button{
+    font:500 16px/1.2 var(--font); color:var(--ink); background:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.85); border-radius:14px; padding:15px 12px; cursor:pointer;
+    box-shadow:0 6px 16px -12px rgba(37,35,106,.45);
+    transition:background .15s,color .15s,transform .1s;
+  }
+  .langs button:hover{background:#fff}
+  .langs button:active{transform:scale(.98)}
+  .langs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;background:none;border:0;cursor:pointer;
+    font:500 14px/1 var(--font);color:var(--muted);padding:6px 2px}
+  .back svg{width:18px;height:18px}
+  .back:hover{color:var(--ink)}
+  .card{
+    background:var(--card); border:1px solid rgba(255,255,255,.7); border-radius:22px;
+    padding:38px 30px 32px; backdrop-filter:blur(8px);
+    box-shadow:0 24px 50px -28px rgba(37,35,106,.35);
+  }
+  .card.swap{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font:600 clamp(28px,7vw,40px)/1.15 var(--font);letter-spacing:-.01em;text-wrap:balance}
+  .rule{width:44px;height:3px;background:var(--ink);border-radius:3px;margin:18px 0 22px}
+  .msg p{font:italic 400 clamp(18px,4.6vw,21px)/1.55 var(--font);text-wrap:pretty}
+  .msg p+p{margin-top:16px}
+  .sig{margin-top:28px}
+  .sig strong{display:block;font:600 17px/1.3 var(--font)}
+  .sig span{display:block;margin-top:2px;font:500 14px/1.4 var(--font);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<main>
+  <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25236a" d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z"/></svg>
+
+  <section id="pick">
+    <h1 class="pick-title">Choose your language</h1>
+    <nav class="langs" id="langs" aria-label="Choose your language"></nav>
+  </section>
+
+  <section id="read" hidden>
+    <button type="button" class="back" id="back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Choose your language</span>
+    </button>
+    <article class="card" id="card" aria-live="polite">
+      <h1 id="title"></h1>
+      <div class="rule"></div>
+      <div class="msg"><p id="p1"></p><p id="p2"></p></div>
+      <div class="sig"><strong>Bruno Gonçalves</strong><span id="role"></span></div>
+    </article>
+  </section>
+</main>
+
+<script>
+// Ordem: pela designação na própria língua (ordem alfabética do código ISO).
+const T = {
+  bg:{"n": "Български", "t": "Честити празници", "p1": "Пожелавам ви весела Коледа и отлично начало на 2027 година.", "p2": "Нека новата година бъде успешна и изпълнена с нови постижения, и нека продължим заедно да изграждаме по-силна и по-солидарна Европа.", "r": "Член на Европейския парламент"},
+  cs:{"n": "Čeština", "t": "Krásné svátky", "p1": "Přeji vám veselé Vánoce a skvělý vstup do roku 2027.", "p2": "Ať je nový rok úspěšný a plný nových vítězství a ať můžeme společně dál budovat silnější a solidárnější Evropu.", "r": "Poslanec Evropského parlamentu"},
+  da:{"n": "Dansk", "t": "Glædelig højtid", "p1": "Jeg ønsker jer en glædelig jul og en rigtig god start på 2027.", "p2": "Måtte det nye år bringe succes og nye sejre, og lad os fortsat sammen bygge et stærkere og mere solidarisk Europa.", "r": "Medlem af Europa-Parlamentet"},
+  de:{"n": "Deutsch", "t": "Frohe Festtage", "p1": "Ich wünsche Ihnen frohe Weihnachten und einen guten Start ins Jahr 2027.", "p2": "Möge das neue Jahr Erfolg und neue Errungenschaften bringen – und mögen wir gemeinsam weiter an einem stärkeren und solidarischeren Europa bauen.", "r": "Mitglied des Europäischen Parlaments"},
+  el:{"n": "Ελληνικά", "t": "Καλές Γιορτές", "p1": "Σας εύχομαι Καλά Χριστούγεννα και ένα υπέροχο ξεκίνημα για το 2027.", "p2": "Η νέα χρονιά να είναι γεμάτη επιτυχίες και νέες κατακτήσεις, και να συνεχίσουμε να χτίζουμε, μαζί, μια πιο ισχυρή και πιο αλληλέγγυα Ευρώπη.", "r": "Ευρωβουλευτής"},
+  en:{"n": "English", "t": "Season’s Greetings", "p1": "I wish you a Merry Christmas and a great start to 2027.", "p2": "May the new year bring success and new achievements, and may we keep building, together, a stronger Europe with greater solidarity.", "r": "Member of the European Parliament"},
+  es:{"n": "Español", "t": "Felices Fiestas", "p1": "Os deseo una Feliz Navidad y una excelente entrada en 2027.", "p2": "Que el nuevo año sea de éxitos y de nuevos logros, y que podamos seguir construyendo, juntos, una Europa más fuerte y más solidaria.", "r": "Eurodiputado"},
+  et:{"n": "Eesti", "t": "Häid pühi", "p1": "Soovin teile häid jõule ja suurepärast algust 2027. aastale.", "p2": "Olgu uus aasta edukas ja täis uusi saavutusi ning jätkakem üheskoos tugevama ja solidaarsema Euroopa ülesehitamist.", "r": "Euroopa Parlamendi liige"},
+  fi:{"n": "Suomi", "t": "Hyvää juhlakautta", "p1": "Toivotan teille hyvää joulua ja erinomaista alkua vuodelle 2027.", "p2": "Olkoon uusi vuosi menestyksen ja uusien saavutusten vuosi, ja jatkakaamme yhdessä vahvemman ja solidaarisemman Euroopan rakentamista.", "r": "Euroopan parlamentin jäsen"},
+  fr:{"n": "Français", "t": "Joyeuses fêtes", "p1": "Je vous souhaite un joyeux Noël et une excellente année 2027.", "p2": "Que cette nouvelle année soit synonyme de réussite et de nouvelles conquêtes, et que nous puissions continuer à bâtir, ensemble, une Europe plus forte et plus solidaire.", "r": "Député européen"},
+  ga:{"n": "Gaeilge", "t": "Beannachtaí na Séasúir", "p1": "Guím Nollaig shona oraibh agus tús iontach le 2027.", "p2": "Go raibh rath agus éachtaí nua sa bhliain nua, agus go leanfaimid orainn ag tógáil, le chéile, Eoraip níos láidre agus níos dlúthpháirtí.", "r": "Feisire de Pharlaimint na hEorpa"},
+  hr:{"n": "Hrvatski", "t": "Sretni blagdani", "p1": "Želim vam sretan Božić i odličan ulazak u 2027. godinu.", "p2": "Neka nova godina bude uspješna i puna novih postignuća te neka zajedno nastavimo graditi snažniju i solidarniju Europu.", "r": "Zastupnik u Europskom parlamentu"},
+  hu:{"n": "Magyar", "t": "Kellemes ünnepeket", "p1": "Kellemes karácsonyt és sikeres 2027-es évkezdést kívánok.", "p2": "Legyen az új év sikeres és új eredményekben gazdag, és építsünk tovább közösen egy erősebb és szolidárisabb Európát.", "r": "Európai parlamenti képviselő"},
+  it:{"n": "Italiano", "t": "Buone Feste", "p1": "Vi auguro un Buon Natale e un ottimo inizio del 2027.", "p2": "Che il nuovo anno sia ricco di successi e di nuovi traguardi, e che possiamo continuare a costruire, insieme, un’Europa più forte e più solidale.", "r": "Eurodeputato"},
+  lt:{"n": "Lietuvių", "t": "Gražių švenčių", "p1": "Linkiu jums linksmų šv. Kalėdų ir puikios 2027-ųjų pradžios.", "p2": "Tegul naujieji metai būna sėkmingi ir kupini naujų laimėjimų, o mes ir toliau kartu kurkime stipresnę ir solidaresnę Europą.", "r": "Europos Parlamento narys"},
+  lv:{"n": "Latviešu", "t": "Priecīgus svētkus", "p1": "Novēlu jums priecīgus Ziemassvētkus un lielisku 2027. gada sākumu.", "p2": "Lai jaunais gads ir veiksmīgs un jaunu sasniegumu pilns, un lai mēs varam turpināt kopā veidot stiprāku un solidārāku Eiropu.", "r": "Eiropas Parlamenta deputāts"},
+  mt:{"n": "Malti", "t": "Festi t-Tajba", "p1": "Nixtieqilkom Milied hieni u bidu eċċellenti għall-2027.", "p2": "Nittama li s-sena l-ġdida tkun waħda ta’ suċċess u kisbiet ġodda, u li nkomplu nibnu, flimkien, Ewropa aktar b’saħħitha u aktar solidali.", "r": "Membru tal-Parlament Ewropew"},
+  nl:{"n": "Nederlands", "t": "Fijne feestdagen", "p1": "Ik wens u een vrolijk kerstfeest en een uitstekende start van 2027.", "p2": "Moge het nieuwe jaar succes en nieuwe prestaties brengen, en mogen we samen blijven bouwen aan een sterker en solidairder Europa.", "r": "Lid van het Europees Parlement"},
+  pl:{"n": "Polski", "t": "Wesołych Świąt", "p1": "Życzę Wam radosnych Świąt Bożego Narodzenia i udanego początku 2027 roku.", "p2": "Niech nowy rok przyniesie sukcesy i nowe osiągnięcia, abyśmy mogli dalej wspólnie budować silniejszą i bardziej solidarną Europę.", "r": "Poseł do Parlamentu Europejskiego"},
+  pt:{"n": "Português", "t": "Boas Festas", "p1": "Desejo-vos um Feliz Natal e uma excelente entrada em 2027.", "p2": "Que o novo ano seja de sucesso e de novas conquistas, e que possamos continuar a construir, juntos, uma Europa mais forte e mais solidária.", "r": "Eurodeputado"},
+  ro:{"n": "Română", "t": "Sărbători fericite", "p1": "Vă doresc un Crăciun fericit și un început de 2027 excelent.", "p2": "Fie ca noul an să aducă succes și noi realizări și să putem continua să construim, împreună, o Europă mai puternică și mai solidară.", "r": "Deputat în Parlamentul European"},
+  sk:{"n": "Slovenčina", "t": "Krásne sviatky", "p1": "Prajem vám veselé Vianoce a skvelý vstup do roku 2027.", "p2": "Nech je nový rok úspešný a plný nových víťazstiev a nech môžeme spoločne naďalej budovať silnejšiu a solidárnejšiu Európu.", "r": "Poslanec Európskeho parlamentu"},
+  sl:{"n": "Slovenščina", "t": "Vesele praznike", "p1": "Želim vam vesel božič in odličen začetek leta 2027.", "p2": "Naj bo novo leto uspešno in polno novih dosežkov ter naj skupaj še naprej gradimo močnejšo in bolj solidarno Evropo.", "r": "Poslanec Evropskega parlamenta"},
+  sv:{"n": "Svenska", "t": "God helg", "p1": "Jag önskar er en god jul och en riktigt bra start på 2027.", "p2": "Må det nya året bli ett år av framgång och nya landvinningar, och må vi fortsätta att tillsammans bygga ett starkare och mer solidariskt Europa.", "r": "Ledamot av Europaparlamentet"}
+};
+
+const nav = $("langs"), card = $("card");
+function $(id){ return document.getElementById(id); }
+
+Object.keys(T).forEach(code => {
+  const b = document.createElement("button");
+  b.type = "button"; b.lang = code;
+  b.textContent = T[code].n;
+  b.addEventListener("click", () => { location.hash = code; });
+  nav.appendChild(b);
+});
+$("back").addEventListener("click", () => { history.pushState(null, "", location.pathname); route(); });
+
+function route(){
+  const code = location.hash.slice(1).toLowerCase();
+  const m = T[code];
+  $("pick").hidden = !!m; $("read").hidden = !m;
+  if (m){
+    document.documentElement.lang = code;
+    $("title").textContent = m.t; $("p1").textContent = m.p1; $("p2").textContent = m.p2; $("role").textContent = m.r;
+    card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+  } else {
+    document.documentElement.lang = "en";
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+route();
+
+// neve
+const snow = document.querySelector(".snow");
+for (let i = 0; i < 36; i++){
+  const f = document.createElement("i");
+  const s = 2 + Math.random()*3;
+  f.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;opacity:${.45+Math.random()*.45};animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--drift:${(Math.random()*60-30).toFixed(0)}px`;
+  snow.appendChild(f);
+}
+</script>
+</body>
+</html>
